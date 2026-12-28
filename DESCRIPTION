@@ -1,0 +1,40 @@
+Package: deltaQTL
+Title: Donor Effects Linked via Two-stage Analysis for Dynamic eQTL Mapping
+Version: 0.99.0
+Authors@R: c(
+    person("Lifan", "Liang", role = c("aut", "cre"),
+           email = "lifanliang@uchicago.edu"),
+    person("Xin", "He", role = "aut"))
+Description: Maps context-dependent (dynamic) eQTLs from single-cell RNA-seq.
+    Stage 1 fits per-donor negative-binomial regressions of each gene on a
+    cell-context basis and keeps donor-level coefficients with their sampling
+    covariance. Stage 2 estimates a between-donor covariance per gene by
+    restricted maximum likelihood under the null, screens cis variants by
+    generalised least squares, and assigns gene-level p-values by adaptive
+    donor permutation. Every intermediate result is stored, and gene blocks
+    can be run in parallel with forked workers or a SLURM job array.
+License: GPL (>= 3)
+Encoding: UTF-8
+Depends: R (>= 4.2.0)
+Imports:
+    glmGamPoi,
+    Matrix,
+    methods,
+    parallel,
+    Rcpp,
+    stats,
+    utils
+LinkingTo:
+    Rcpp,
+    RcppArmadillo
+Suggests:
+    BEDMatrix,
+    lme4,
+    RhpcBLASctl,
+    Seurat,
+    SingleCellExperiment,
+    SummarizedExperiment,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+biocViews: Software, SingleCell, GeneExpression, Genetics, Regression
+RoxygenNote: 7.3.1
